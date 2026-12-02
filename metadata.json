@@ -1,0 +1,6 @@
+{
+  "name": "BanglaMotion Studio",
+  "description": "2D/2.5D Vector Motion Graphics & Explainer Video Studio with Bangla UI, clay-shaded vector engine, Web Audio SFX, voice pause-sync, and 5-platform viral metadata generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

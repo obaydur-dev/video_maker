@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <script>
+      (function () {
+        function fromExt(src, stack, msg) {
+          var s = (src || '') + ' ' + (stack || '') + ' ' + (msg || '');
+          return (
+            s.indexOf('chrome-extension://') !== -1 ||
+            s.indexOf('moz-extension://') !== -1 ||
+            s.indexOf('safari-extension://') !== -1
+          );
+        }
+        window.addEventListener(
+          'error',
+          function (ev) {
+            var stack = ev && ev.error && ev.error.stack ? ev.error.stack : '';
+            if (fromExt(ev && ev.filename, stack, ev && ev.message)) {
+              ev.preventDefault();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (ev) {
+            var r = ev && ev.reason;
+            var stack = r && r.stack ? r.stack : '';
+            var msg = r && r.message ? r.message : String(r || '');
+            if (fromExt('', stack, msg)) {
+              ev.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BanglaMotion Studio — ভেক্টর মোশন ও এক্সপ্লেইনার ভিডিও স্টুডিও</title>
+    <meta name="description" content="2D/2.5D ভেক্টর মোশন গ্রাফিক্স, এক্সপ্লেইনার ভিডিও স্টুডিও, ভয়েস পজ-সিঙ্ক ও ভাইরাল SEO মেটাডাটা জেনারেটর।" />
+    <meta property="og:title" content="BanglaMotion Studio" />
+    <meta property="og:description" content="2D/2.5D Vector Motion Graphics & Explainer Video Studio with Bangla UI." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0F1117] text-slate-100 antialiased selection:bg-[#F5A623]/30 selection:text-[#FCD34D]">
+    <div id="root" class="min-h-screen bg-[#0F1117] text-slate-100">
+      <div class="px-6 py-4 text-sm text-amber-300 font-medium">
+        BanglaMotion স্টুডিও চালু হচ্ছে...
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
